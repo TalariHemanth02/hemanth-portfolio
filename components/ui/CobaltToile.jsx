@@ -1,6 +1,17 @@
    "use client";
    import * as u from "react";
    import * as t from "react/jsx-runtime";
+   import { useSyncExternalStore as useYearStore } from "react";
+
+const subscribeYear = () => () => {};
+
+function useCurrentYear() {
+  return useYearStore(
+    subscribeYear,
+    () => new Date().getFullYear(), // in the browser
+    () => 2026                      // during prerender and hydration
+  );
+}
 const xt = {
     cobalt: { label: "Cobalt", ink: "#2238c4", paper: "#f7f4ec" },
     indigo: { label: "Indigo", ink: "#2e2b72", paper: "#efe9de" },
@@ -5398,7 +5409,8 @@ function us({
         tt(!1),
         E.scrollIntoView({ behavior: R ? "auto" : "smooth", block: "start" }));
     },
-    ne = new Date().getFullYear(),
+    // ne = new Date().getFullYear(),
+    ne = useCurrentYear(),
     ce = { "--ctl-ib": kt.ink, "--ctl-pb": kt.paper, minHeight: Ut };
   return t.jsxs("div", {
     ref: Q,
